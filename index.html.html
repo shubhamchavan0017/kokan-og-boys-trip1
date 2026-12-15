@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kokan OG Boys Trip - Developed by Shubham Chavan</title>
+  <style>
+    :root {
+      --primary: #e11d48;
+      --primary-dark: #be123c;
+      --secondary: #0f172a;
+      --blue: #2563eb;
+      --blue-bg: #dbeafe;
+      --purple: #7c3aed;
+      --purple-bg: #ede9fe;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --teal: #0f766e;
+      --teal-bg: #ccfbf1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 24px;
+      line-height: 1.45;
+    }
+
+    header {
+      background: linear-gradient(135deg, #be123c, #0f172a);
+      color: #fff;
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      margin-bottom: 2px;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      opacity: 0.92;
+    }
+
+    .dev-badge {
+      display: inline-block;
+      margin-top: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 24px;
+    }
+
+    .top-overview {
+      display: grid;
+      grid-template-columns: 1.35fr 2.15fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .cashier-bar {
+      background: var(--amber-bg);
+      border: 1px solid #fcd34d;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cashier-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cashier-bar label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--amber);
+      display: block;
+    }
+
+    .cashier-fixed-badge {
+      background: #fff;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .opening-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .opening-box {
+      background: #fff;
+      border: 1px solid #f59e0b;
+      border-radius: 9px;
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .opening-box span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #78350f;
+    }
+
+    .opening-box input {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      width: 100%;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .kpi {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    .kpi span {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .kpi strong { font-size: 1.2rem; color: var(--secondary); }
+    .kpi.green strong { color: var(--green); }
+    .kpi.red strong { color: var(--red); }
+    .kpi.amber strong { color: var(--amber); }
+    .kpi.teal strong { color: var(--teal); }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .boys-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .boy-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+
+    .boy-card.is-cashier {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .boy-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .boy-num {
+      background: var(--secondary);
+      color: #fff;
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .boy-name-fixed {
+      flex: 1;
+      min-width: 0;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .deposit-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 5px 8px;
+      margin-bottom: 8px;
+      font-size: 0.76rem;
+    }
+
+    .deposit-box input {
+      width: 78px;
+      padding: 3px 6px;
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+      font-weight: 700;
+      text-align: right;
+      font-size: 0.82rem;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+    }
+
+    .status-pill {
+      margin-top: 8px;
+      padding: 6px 7px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-align: center;
+    }
+
+    .status-refund { background: var(--green-bg); color: var(--green); }
+    .status-due { background: var(--red-bg); color: var(--red); }
+    .status-zero { background: #e2e8f0; color: #475569; }
+
+    .sticky-sidebar {
+      position: sticky;
+      top: 16px;
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mode-btn {
+      flex: 1;
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: var(--secondary);
+      text-align: center;
+    }
+
+    .mode-btn.active-group {
+      border-color: var(--blue);
+      background: var(--blue-bg);
+      color: var(--blue);
+    }
+
+    .mode-btn.active-personal {
+      border-color: var(--purple);
+      background: var(--purple-bg);
+      color: var(--purple);
+    }
+
+    .pay-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pay-btn {
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      color: var(--secondary);
+      text-align: center;
+    }
+
+    .pay-btn.active-cash {
+      border-color: #d97706;
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .pay-btn.active-online {
+      border-color: #0d9488;
+      background: var(--teal-bg);
+      color: var(--teal);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    input[type="text"], input[type="number"], select {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      background: #fff;
+      width: 100%;
+    }
+
+    .amount-highlight {
+      border: 2px solid var(--blue) !important;
+      font-weight: 700;
+      font-size: 1rem !important;
+      background: #f8faff !important;
+    }
+
+    .equal-split-info {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: var(--secondary);
+    }
+
+    .equal-split-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .equal-boys-list {
+      font-size: 0.78rem;
+      color: #1e3a8a;
+    }
+
+    .per-boy-entry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: #faf5ff;
+      border: 1px solid #e9d5ff;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .per-boy-input-box {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .per-boy-input-box span {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--purple);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .per-boy-input-box input {
+      padding: 6px 7px;
+      font-weight: 700;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .btn:hover { background: var(--primary-dark); }
+
+    .btn-header {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-header:hover { background: rgba(255,255,255,0.24); }
+
+    .btn-danger {
+      background: var(--red-bg);
+      color: var(--red);
+      border: none;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      margin-right: 4px;
+      margin-bottom: 2px;
+    }
+    .tag-group { background: var(--blue-bg); color: var(--blue); }
+    .tag-personal { background: var(--purple-bg); color: var(--purple); }
+    .tag-cash { background: var(--amber-bg); color: var(--amber); border: 1px solid #fcd34d; }
+    .tag-online { background: var(--teal-bg); color: var(--teal); border: 1px solid #99f6e4; }
+    .tag-cashier { background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); }
+    th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    footer {
+      max-width: 1440px;
+      margin: 8px auto 0;
+      padding: 12px 24px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: none;
+      z-index: 100;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+    }
+
+    @media (max-width: 1280px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+      .boys-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 1024px) {
+      .top-overview, .main-grid { grid-template-columns: 1fr; }
+      .sticky-sidebar { position: static; }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-grid, .boys-grid, .per-boy-entry-grid, .form-grid, .opening-inputs { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Kokan OG Boys Trip</h1>
+      <p>Cashier: Shambhu • Shubham • Shambhu • Sachin • Raj • Guru • Vitthal • Gajanan</p>
+      <div class="dev-badge">Developed by Shubham Chavan</div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn-header" onclick="copyWhatsApp()">Copy WhatsApp Report</button>
+      <button type="button" class="btn-header" onclick="exportCSV()">Download CSV</button>
+      <button type="button" class="btn-header" onclick="resetAll()">Safe Reset</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="top-overview">
+      <div class="cashier-bar">
+        <div class="cashier-top-row">
+          <div>
+            <label>Shambhu Starting Balance (Cash & Online)</label>
+            <div style="font-size:0.74rem; color:#78350f;">Set starting Cash and Online money held by Cashier</div>
+          </div>
+          <div class="cashier-fixed-badge">Cashier: Shambhu</div>
+        </div>
+        <div class="opening-inputs">
+          <div class="opening-box">
+            <span>Starting Cash (₹)</span>
+            <input type="number" id="inp-opening-cash" min="0" step="any" value="0" onchange="updateOpeningCash(this.value)" />
+          </div>
+          <div class="opening-box">
+            <span>Starting Online (₹)</span>
+            <input type="number" id="inp-opening-online" min="0" step="any" value="0" onchange="updateOpeningOnline(this.value)" />
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <span>Total Starting (C+O)</span>
+          <strong id="kpi-opening-total">₹0</strong>
+        </div>
+        <div class="kpi amber">
+          <span>Cash Left</span>
+          <strong id="kpi-cash-left">₹0</strong>
+        </div>
+        <div class="kpi teal">
+          <span>Online Left</span>
+          <strong id="kpi-online-left">₹0</strong>
+        </div>
+        <div class="kpi red">
+          <span>Total Spent</span>
+          <strong id="kpi-spent">₹0</strong>
+        </div>
+        <div class="kpi green">
+          <span>Total Balance Left</span>
+          <strong id="kpi-total-left">₹0</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div>
+        <div class="card">
+          <h2>
+            <span>Member Deposits, Expenses & Settlement</span>
+            <span style="font-size:0.76rem; font-weight:500; color:var(--muted);">Names locked • Edit Deposit amounts directly</span>
+          </h2>
+          <div class="boys-grid" id="boys-grid"></div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>Expense History (Bill Log)</span>
+            <span id="bill-count" style="font-size:0.78rem; color:var(--muted);">0 Bills</span>
+          </h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mode / Note</th>
+                  <th>Description & Share Breakdown</th>
+                  <th>Total Bill</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="bill-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="sticky-sidebar">
+        <div class="card">
+          <h2>Add Expense (Deduct from Cash / Online)</h2>
+
+          <div class="mode-switch">
+            <button type="button" id="modeBtn-group" class="mode-btn active-group" onclick="setEntryMode('group')">
+              Enter Total & Split<br>
+              <small style="font-weight:400;">(Equal split across all 7 boys)</small>
+            </button>
+            <button type="button" id="modeBtn-personal" class="mode-btn" onclick="setEntryMode('personal')">
+              Individual Amounts<br>
+              <small style="font-weight:400;">(Enter exact amount per boy)</small>
+            </button>
+          </div>
+
+          <div class="form-group" style="margin-bottom:12px;">
+            <label>Deduct From (Cash / Online)</label>
+            <div class="pay-switch">
+              <button type="button" id="payBtn-cash" class="pay-btn active-cash" onclick="setPayMethod('cash')">Cash</button>
+              <button type="button" id="payBtn-online" class="pay-btn" onclick="setPayMethod('online')">Online (UPI / Card)</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Day / Note (Optional)</label>
+              <input type="text" id="inp-day" placeholder="Optional (e.g. Beach / Hotel)" onkeydown="if(event.key==='Enter') saveBill()" />
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <input type="text" id="inp-desc" placeholder="e.g. Food / Stay / Travel / Snacks" onkeydown="if(event.key==='Enter') saveBill()" />
+            </div>
+          </div>
+
+          <div id="box-group-mode">
+            <div class="form-group" style="margin-bottom:10px;">
+              <label style="color:var(--blue);">Enter Total Group Amount (₹)</label>
+              <input type="number" id="inp-group-amount" class="amount-highlight" placeholder="e.g. 1400 -> ₹200 each (7 boys)" min="0" step="any" oninput="updatePerHeadPreview()" onkeydown="if(event.key==='Enter') saveBill()" />
+            </div>
+            <div class="equal-split-info">
+              <div class="equal-split-header">
+                <span>Equal Split (All 7 Boys)</span>
+                <span id="per-head-preview">Each boy: ₹0</span>
+              </div>
+              <div class="equal-boys-list">
+                Shubham • Shambhu • Sachin • Raj • Guru • Vitthal • Gajanan
+              </div>
+            </div>
+          </div>
+
+          <div id="box-personal-mode" style="display:none;">
+            <label style="font-size:0.78rem; font-weight:700; color:var(--purple); display:block; margin-bottom:6px;">
+              Enter each member's amount (leave 0 if not applicable):
+            </label>
+            <div class="per-boy-entry-grid" id="per-boy-inputs"></div>
+            <div style="margin-top:8px; text-align:right; font-weight:700; font-size:0.9rem; color:var(--purple);">
+              Bill Total: <span id="live-personal-sum">₹0</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn" onclick="saveBill()">Save Bill</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>Developed by Shubham Chavan • Kokan OG Boys Trip</footer>
+
+  <div class="toast" id="toast">Saved!</div>
+
+  <script>
+    var BOY_COUNT = 7;
+    var CASHIER_IDX = 1; // Shambhu
+    var STORAGE_KEY = 'kokan_og_boys_trip_cash_online_bal_v1';
+    var entryMode = 'group';
+    var payMethod = 'cash';
+
+    var FIXED_NAMES = ['Shubham', 'Shambhu', 'Sachin', 'Raj', 'Guru', 'Vitthal', 'Gajanan'];
+
+    var defaultState = {
+      openingCash: 0,
+      openingOnline: 0,
+      boys: [
+        { name: 'Shubham', deposit: 0 },
+        { name: 'Shambhu', deposit: 0 },
+        { name: 'Sachin', deposit: 0 },
+        { name: 'Raj', deposit: 0 },
+        { name: 'Guru', deposit: 0 },
+        { name: 'Vitthal', deposit: 0 },
+        { name: 'Gajanan', deposit: 0 }
+      ],
+      bills: []
+    };
+
+    function zeroArray() {
+      return [0, 0, 0, 0, 0, 0, 0];
+    }
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+
+    function normalizeState(parsed) {
+      var base = cloneDefault();
+      if (!parsed || typeof parsed !== 'object') return base;
+
+      var oc = parseFloat(parsed.openingCash);
+      var oo = parseFloat(parsed.openingOnline);
+      base.openingCash = isNaN(oc) || oc < 0 ? 0 : oc;
+      base.openingOnline = isNaN(oo) || oo < 0 ? 0 : oo;
+
+      if (Array.isArray(parsed.boys)) {
+        for (var i = 0; i < BOY_COUNT; i++) {
+          base.boys[i].name = FIXED_NAMES[i];
+          if (parsed.boys[i]) {
+            var dep = parseFloat(parsed.boys[i].deposit);
+            base.boys[i].deposit = isNaN(dep) || dep < 0 ? 0 : dep;
+          }
+        }
+      }
+
+      if (Array.isArray(parsed.bills)) {
+        base.bills = parsed.bills.map(function(b) {
+          var s = zeroArray();
+          if (Array.isArray(b.shares)) {
+            for (var j = 0; j < BOY_COUNT; j++) {
+              var val = parseFloat(b.shares[j]);
+              s[j] = isNaN(val) ? 0 : val;
+            }
+          }
+          return {
+            id: b.id || Date.now() + Math.random(),
+            mode: b.mode === 'personal' ? 'personal' : 'group',
+            payMethod: b.payMethod === 'online' ? 'online' : 'cash',
+            day: b.day || '',
+            desc: b.desc || 'Expense',
+            shares: s
+          };
+        });
+      }
+
+      return base;
+    }
+
+    function loadState() {
+      try {
+        var raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          return normalizeState(JSON.parse(raw));
+        }
+      } catch (e) {}
+      return cloneDefault();
+    }
+
+    var state = loadState();
+
+    function saveState() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(t._timer);
+      t._timer = setTimeout(function() { t.style.display = 'none'; }, 2400);
+    }
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function fmtINR(num) {
+      var rounded = Math.round((Number(num) || 0) * 100) / 100;
+      return '₹' + rounded.toLocaleString('en-IN');
+    }
+
+    function updateOpeningCash(val) {
+      var num = parseFloat(val);
+      state.openingCash = isNaN(num) || num < 0 ? 0 : num;
+      saveState();
+      renderKPIsAndBoys();
+    }
+
+    function updateOpeningOnline(val) {
+      var num = parseFloat(val);
+      state.openingOnline = isNaN(num) || num < 0 ? 0 : num;
+      saveState();
+      renderKPIsAndBoys();
+    }
+
+    function setEntryMode(mode) {
+      entryMode = mode;
+      var btnP = document.getElementById('modeBtn-personal');
+      var btnG = document.getElementById('modeBtn-group');
+      var boxP = document.getElementById('box-personal-mode');
+      var boxG = document.getElementById('box-group-mode');
+
+      if (mode === 'personal') {
+        btnP.className = 'mode-btn active-personal';
+        btnG.className = 'mode-btn';
+        boxP.style.display = 'block';
+        boxG.style.display = 'none';
+      } else {
+        btnP.className = 'mode-btn';
+        btnG.className = 'mode-btn active-group';
+        boxP.style.display = 'none';
+        boxG.style.display = 'block';
+      }
+    }
+
+    function setPayMethod(method) {
+      payMethod = method === 'online' ? 'online' : 'cash';
+      var btnCash = document.getElementById('payBtn-cash');
+      var btnOnline = document.getElementById('payBtn-online');
+
+      if (payMethod === 'online') {
+        btnOnline.className = 'pay-btn active-online';
+        btnCash.className = 'pay-btn';
+      } else {
+        btnCash.className = 'pay-btn active-cash';
+        btnOnline.className = 'pay-btn';
+      }
+    }
+
+    function updateBoyDeposit(idx, val) {
+      var num = parseFloat(val);
+      state.boys[idx].deposit = isNaN(num) || num < 0 ? 0 : num;
+      saveState();
+      renderKPIsAndBoys();
+    }
+
+    function computeTotals() {
+      var boySpent = zeroArray();
+      var totalSpent = 0;
+      var cashSpent = 0;
+      var onlineSpent = 0;
+      var totalPool = 0;
+
+      for (var b = 0; b < BOY_COUNT; b++) {
+        totalPool += Number(state.boys[b].deposit) || 0;
+      }
+
+      for (var i = 0; i < state.bills.length; i++) {
+        var bill = state.bills[i];
+        var shares = bill.shares || zeroArray();
+        var billSum = 0;
+        for (var j = 0; j < BOY_COUNT; j++) {
+          var s = Number(shares[j]) || 0;
+          boySpent[j] += s;
+          billSum += s;
+        }
+        totalSpent += billSum;
+        if (bill.payMethod === 'online') {
+          onlineSpent += billSum;
+        } else {
+          cashSpent += billSum;
+        }
+      }
+
+      var openingCash = Number(state.openingCash) || 0;
+      var openingOnline = Number(state.openingOnline) || 0;
+      var openingTotal = openingCash + openingOnline;
+      var cashLeft = openingCash - cashSpent;
+      var onlineLeft = openingOnline - onlineSpent;
+      var totalLeft = openingTotal - totalSpent;
+
+      return {
+        openingCash: openingCash,
+        openingOnline: openingOnline,
+        openingTotal: openingTotal,
+        totalPool: totalPool,
+        totalSpent: totalSpent,
+        cashSpent: cashSpent,
+        onlineSpent: onlineSpent,
+        cashLeft: cashLeft,
+        onlineLeft: onlineLeft,
+        totalLeft: totalLeft,
+        boySpent: boySpent
+      };
+    }
+
+    function renderKPIsAndBoys() {
+      var totals = computeTotals();
+      document.getElementById('inp-opening-cash').value = totals.openingCash;
+      document.getElementById('inp-opening-online').value = totals.openingOnline;
+
+      document.getElementById('kpi-opening-total').textContent = fmtINR(totals.openingTotal);
+      document.getElementById('kpi-cash-left').textContent = fmtINR(totals.cashLeft);
+      document.getElementById('kpi-online-left').textContent = fmtINR(totals.onlineLeft);
+      document.getElementById('kpi-spent').textContent = fmtINR(totals.totalSpent);
+      document.getElementById('kpi-total-left').textContent = fmtINR(totals.totalLeft);
+
+      var grid = document.getElementById('boys-grid');
+      var html = '';
+      for (var i = 0; i < BOY_COUNT; i++) {
+        var boy = state.boys[i];
+        var spent = totals.boySpent[i];
+        var diff = (Number(boy.deposit) || 0) - spent;
+        var isCashier = i === CASHIER_IDX;
+
+        var pillClass = 'status-zero';
+        var pillText = 'Settled (₹0)';
+        if (diff > 0.01) {
+          pillClass = 'status-refund';
+          pillText = 'Refund: ' + fmtINR(diff);
+        } else if (diff < -0.01) {
+          pillClass = 'status-due';
+          pillText = 'Due: ' + fmtINR(Math.abs(diff));
+        }
+
+        html += '<div class="boy-card' + (isCashier ? ' is-cashier' : '') + '">' +
+          '<div class="boy-header">' +
+            '<div class="boy-num">' + (i + 1) + '</div>' +
+            '<div class="boy-name-fixed" title="' + esc(boy.name) + '">' + esc(boy.name) + '</div>' +
+            (isCashier ? '<span class="tag-pill tag-cashier">Cashier</span>' : '') +
+          '</div>' +
+          '<div class="deposit-box">' +
+            '<span>Deposit:</span>' +
+            '<input type="number" min="0" step="any" value="' + (Number(boy.deposit) || 0) + '" onchange="updateBoyDeposit(' + i + ', this.value)" />' +
+          '</div>' +
+          '<div class="stat-row"><span>Spent:</span><strong>' + fmtINR(spent) + '</strong></div>' +
+          '<div class="status-pill ' + pillClass + '">' + pillText + '</div>' +
+        '</div>';
+      }
+      grid.innerHTML = html;
+    }
+
+    function renderBills() {
+      var tbody = document.getElementById('bill-tbody');
+      document.getElementById('bill-count').textContent = state.bills.length + ' Bills';
+
+      if (!state.bills.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">No bills added yet. Enter an amount on the right and save.</td></tr>';
+        return;
+      }
+
+      var html = '';
+      for (var i = state.bills.length - 1; i >= 0; i--) {
+        var bill = state.bills[i];
+        var shares = bill.shares || zeroArray();
+        var billTotal = 0;
+        var parts = [];
+
+        for (var b = 0; b < BOY_COUNT; b++) {
+          var s = Number(shares[b]) || 0;
+          billTotal += s;
+          if (s > 0) {
+            parts.push(esc(state.boys[b].name) + ': ' + fmtINR(s));
+          }
+        }
+
+        var splitBadge = bill.mode === 'group'
+          ? '<span class="tag-pill tag-group">Equal (7)</span>'
+          : '<span class="tag-pill tag-personal">Individual</span>';
+
+        var payBadge = bill.payMethod === 'online'
+          ? '<span class="tag-pill tag-online">Online</span>'
+          : '<span class="tag-pill tag-cash">Cash</span>';
+
+        var noteHtml = bill.day ? '<br><small style="color:var(--muted);">' + esc(bill.day) + '</small>' : '';
+
+        html += '<tr>' +
+          '<td>' + payBadge + splitBadge + noteHtml + '</td>' +
+          '<td><strong>' + esc(bill.desc || 'Expense') + '</strong><br><small style="color:#475569;">' + (parts.join(', ') || 'None') + '</small></td>' +
+          '<td><strong>' + fmtINR(billTotal) + '</strong></td>' +
+          '<td><button type="button" class="btn-danger" onclick="deleteBill(' + bill.id + ')">Delete</button></td>' +
+        '</tr>';
+      }
+      tbody.innerHTML = html;
+    }
+
+    function renderEntryForms() {
+      var pContainer = document.getElementById('per-boy-inputs');
+      var pHtml = '';
+
+      for (var i = 0; i < BOY_COUNT; i++) {
+        pHtml += '<div class="per-boy-input-box">' +
+          '<span title="' + esc(state.boys[i].name) + '">' + (i + 1) + '. ' + esc(state.boys[i].name) + '</span>' +
+          '<input type="number" min="0" step="any" placeholder="0" class="personal-share-inp" data-idx="' + i + '" oninput="updateLivePersonalSum()" onkeydown="if(event.key===\'Enter\') saveBill()" />' +
+        '</div>';
+      }
+
+      pContainer.innerHTML = pHtml;
+      updateLivePersonalSum();
+      updatePerHeadPreview();
+    }
+
+    function updatePerHeadPreview() {
+      var amt = parseFloat(document.getElementById('inp-group-amount').value);
+      if (isNaN(amt) || amt <= 0) {
+        document.getElementById('per-head-preview').textContent = 'Each boy: ₹0';
+        return;
+      }
+      document.getElementById('per-head-preview').textContent = 'Each boy (7): ' + fmtINR(amt / BOY_COUNT);
+    }
+
+    function updateLivePersonalSum() {
+      var inputs = document.querySelectorAll('.personal-share-inp');
+      var sum = 0;
+      for (var i = 0; i < inputs.length; i++) {
+        var v = parseFloat(inputs[i].value);
+        if (!isNaN(v) && v > 0) sum += v;
+      }
+      document.getElementById('live-personal-sum').textContent = fmtINR(sum);
+    }
+
+    function saveBill() {
+      var day = document.getElementById('inp-day').value.trim();
+      var desc = document.getElementById('inp-desc').value.trim();
+      var shares = zeroArray();
+      var total = 0;
+
+      if (entryMode === 'group') {
+        var amt = parseFloat(document.getElementById('inp-group-amount').value);
+        if (isNaN(amt) || amt <= 0) {
+          showToast('Please enter a valid total group amount');
+          return;
+        }
+        var perHead = amt / BOY_COUNT;
+        for (var bIdx = 0; bIdx < BOY_COUNT; bIdx++) {
+          shares[bIdx] = perHead;
+        }
+        total = amt;
+      } else {
+        var inputs = document.querySelectorAll('.personal-share-inp');
+        for (var i = 0; i < inputs.length; i++) {
+          var idx = Number(inputs[i].getAttribute('data-idx'));
+          var val = parseFloat(inputs[i].value);
+          if (!isNaN(val) && val > 0) {
+            shares[idx] = val;
+            total += val;
+          }
+        }
+        if (total <= 0) {
+          showToast('Enter an amount for at least one member');
+          return;
+        }
+      }
+
+      state.bills.push({
+        id: Date.now(),
+        mode: entryMode,
+        payMethod: payMethod,
+        day: day,
+        desc: desc || (entryMode === 'group' ? 'Equal Group Expense' : 'Individual Expense'),
+        shares: shares
+      });
+
+      saveState();
+      document.getElementById('inp-desc').value = '';
+      document.getElementById('inp-group-amount').value = '';
+      renderEntryForms();
+      renderAll();
+      showToast('Bill saved (' + fmtINR(total) + ' • ' + (payMethod === 'online' ? 'Online' : 'Cash') + ')');
+    }
+
+    function deleteBill(id) {
+      if (!confirm('Are you sure you want to delete this bill?')) return;
+      state.bills = state.bills.filter(function(b) { return b.id !== id; });
+      saveState();
+      renderAll();
+      showToast('Bill deleted');
+    }
+
+    function copyWhatsApp() {
+      var totals = computeTotals();
+      var lines = [
+        '*Kokan OG Boys Trip - Expense Summary*',
+        'Cashier: *Shambhu*',
+        'Starting: ' + fmtINR(totals.openingTotal) + ' (Cash: ' + fmtINR(totals.openingCash) + ' | Online: ' + fmtINR(totals.openingOnline) + ')',
+        'Spent: ' + fmtINR(totals.totalSpent) + ' (Cash: ' + fmtINR(totals.cashSpent) + ' | Online: ' + fmtINR(totals.onlineSpent) + ')',
+        'Left: *' + fmtINR(totals.totalLeft) + '* (Cash Left: *' + fmtINR(totals.cashLeft) + '* | Online Left: *' + fmtINR(totals.onlineLeft) + '*)',
+        ''
+      ];
+
+      for (var i = 0; i < BOY_COUNT; i++) {
+        var boy = state.boys[i];
+        var spent = totals.boySpent[i];
+        var diff = (Number(boy.deposit) || 0) - spent;
+        var status = diff > 0.01
+          ? 'Refund: ' + fmtINR(diff)
+          : (diff < -0.01 ? 'Due: ' + fmtINR(Math.abs(diff)) : 'Settled');
+        lines.push((i + 1) + '. *' + boy.name + '* | Dep: ' + fmtINR(boy.deposit) + ' | Spent: ' + fmtINR(spent) + ' -> ' + status);
+      }
+
+      lines.push('');
+      lines.push('_Developed by Shubham Chavan_');
+
+      var text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          showToast('WhatsApp report copied');
+        }, function() {
+          showToast('Could not copy report');
+        });
+      } else {
+        showToast('Clipboard not supported in this browser');
+      }
+    }
+
+    function exportCSV() {
+      var header = ['Deduct From', 'Split Mode', 'Note', 'Description'];
+      for (var n = 0; n < BOY_COUNT; n++) header.push(FIXED_NAMES[n]);
+      header.push('Total');
+
+      var rows = [header];
+      for (var i = 0; i < state.bills.length; i++) {
+        var b = state.bills[i];
+        var s = b.shares || zeroArray();
+        var sum = s.reduce(function(a, c) { return a + (Number(c) || 0); }, 0);
+        rows.push([
+          b.payMethod === 'online' ? 'Online' : 'Cash',
+          b.mode,
+          '"' + String(b.day || '').replace(/"/g, '""') + '"',
+          '"' + String(b.desc || '').replace(/"/g, '""') + '"',
+          s[0], s[1], s[2], s[3], s[4], s[5], s[6], sum
+        ]);
+      }
+      var csv = rows.map(function(r) { return r.join(','); }).join('\n');
+      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      var link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'kokan_og_boys_trip_by_shubham_chavan.csv';
+      link.click();
+      showToast('CSV downloaded');
+    }
+
+    function resetAll() {
+      var typed = prompt('WARNING: This deletes all bills, deposits, and starting cash/online.\nType RESET in capital letters to confirm:');
+      if (typed !== 'RESET') {
+        showToast('Reset cancelled — data is safe');
+        return;
+      }
+      state = cloneDefault();
+      saveState();
+      renderEntryForms();
+      renderAll();
+      showToast('Data reset');
+    }
+
+    function renderAll() {
+      renderKPIsAndBoys();
+      renderBills();
+    }
+
+    renderEntryForms();
+    renderAll();
+  </script>
+</body>
+</html>
